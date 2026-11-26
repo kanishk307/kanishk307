@@ -15,4 +15,7 @@ Here are some ideas to get you started:
 - ⚡ Fun fact: ...
 -->
 
-[![Kanishk's github stats](https://github-readme-stats.vercel.app/api?username=kanishk307&show_icons=true&theme=radical)](https://github.com/anuraghazra/github-readme-stats)
+<p align="left">
+  <img height="185" src="./profile/stats.svg" alt="Kanishka Jain's GitHub Stats" />
+  <img height="185" src="./profile/top-langs.svg" alt="Top Languages" />
+</p>
