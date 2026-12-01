@@ -44,11 +44,11 @@ def github_get(url: str, token: str) -> Any:
 
 
 def fetch_repo_pulse(repo: str, token: str, now: dt.datetime) -> Optional[Dict[str, Any]]:
-    since = (now - dt.timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    commits_30d = 0
+    since = (now - dt.timedelta(days=90)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    commits_90d = 0
     latest_date: Optional[dt.datetime] = None
 
-    for page in range(1, 4):
+    for page in range(1, 6):
         qs = urllib.parse.urlencode({"since": since, "per_page": 100, "page": page})
         try:
             items = github_get(f"https://api.github.com/repos/{repo}/commits?{qs}", token)
@@ -56,7 +56,7 @@ def fetch_repo_pulse(repo: str, token: str, now: dt.datetime) -> Optional[Dict[s
             return None
         if not isinstance(items, list) or not items:
             break
-        commits_30d += len(items)
+        commits_90d += len(items)
         if latest_date is None:
             iso = items[0].get("commit", {}).get("committer", {}).get("date")
             if iso:
@@ -75,7 +75,7 @@ def fetch_repo_pulse(repo: str, token: str, now: dt.datetime) -> Optional[Dict[s
             pass
 
     days_ago = max(0, (now - latest_date).days) if latest_date else None
-    return {"commits_30d": commits_30d, "days_ago": days_ago}
+    return {"commits_30d": commits_90d, "days_ago": days_ago}
 
 
 def format_recency(days_ago: Optional[int]) -> str:
@@ -155,7 +155,7 @@ def render_pulse_svg(rows: List[Dict[str, Any]], updated_str: str, theme: str) -
   <rect x="1" y="1" width="878" height="{header_h - 4}" rx="11" fill="{panel}" />
   <line x1="1" y1="{header_h - 4}" x2="879" y2="{header_h - 4}" stroke="{border}" stroke-width="1" />
 
-  <text x="24" y="25" class="kicker">PRIVATE REPO PULSE (LAST 30 DAYS)</text>
+  <text x="24" y="25" class="kicker">PRIVATE REPO PULSE (LAST 90 DAYS)</text>
   <text x="852" y="25" text-anchor="end" class="meta">{total_commits} total · {esc(updated_str)}</text>
 
 {rows_svg}
