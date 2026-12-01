@@ -8,6 +8,8 @@
 
 ### Stuff I'm building
 
+A lot of my day-to-day work lives in private repos, so I'm highlighting what I'm actually shipping and researching here.
+
 <table>
   <tr>
     <td width="50%" valign="top">
