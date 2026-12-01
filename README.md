@@ -1,21 +1,67 @@
-### Kanishk Jain
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+  <img alt="Hey, I'm Kanishk" src="./assets/hero-light.svg" width="100%" />
+</picture>
 
-<!--
-**kanishk307/kanishk307** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<br />
 
-Here are some ideas to get you started:
+### Stuff I'm building
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong><a href="https://modello.fyi">Modello.fyi</a></strong> &nbsp;<code>live</code> <code>private repo</code>
+      <p>Plain-English AI benchmarks and lab history without the jargon.</p>
+      <ul>
+        <li><strong>Model comparisons:</strong> Side-by-side capability breakdowns translated into everyday language.</li>
+        <li><strong>Modello Chronicles:</strong> Interactive timelines of Google DeepMind, OpenAI, and Anthropic built around primary papers, clips, and milestones.</li>
+        <li><strong>Reference library:</strong> A 250-term plain-English AI glossary and deep-dive articles.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <strong><a href="https://madebyhumans.diy">MadeByHumans.diy</a></strong> &nbsp;<code>live</code> <code>private repo</code>
+      <p>A home for writers who want to prove their work is genuinely human-written.</p>
+      <ul>
+        <li><strong>Ed25519 verification:</strong> Cryptographic publishing receipts that verify human authorship without relying on flaky AI detectors.</li>
+        <li><strong>Author Studio &amp; Pitch Packets:</strong> Customizable portfolios, topic collections, printable press kits, and unlisted pitch links for editors.</li>
+        <li><strong>Badges &amp; guides:</strong> Tiered author portfolio badges, shareable cards, and an 18-guide writing hub.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
-<p align="left">
-  <img height="185" src="./profile/stats.svg" alt="Kanishka Jain's GitHub Stats" />
-  <img height="185" src="./profile/top-langs.svg" alt="Top Languages" />
-</p>
+### Questions I'm researching
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Food ingredients &amp; "skimpflation"</strong> &nbsp;<code>private repo</code>
+      <p><strong>The question:</strong> When commodity prices spike (like cocoa or eggs), do packaged food brands quietly swap out ingredients instead of raising shelf prices?</p>
+      <ul>
+        <li>Tracks ingredient-list changes across millions of USDA branded food labels over time.</li>
+        <li>Links label reformulations to commodity price shocks and food CPI/PPI series.</li>
+        <li>Tests how pass-through differs across brand tiers and front-of-pack claims.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <strong>AI finance &amp; agentic trading</strong> &nbsp;<code>private repo</code>
+      <p><strong>The question:</strong> Can LLM trading agents actually pick stocks without memorizing past market data, and does a separate risk-officer agent keep them from overtrading?</p>
+      <ul>
+        <li>Runs memorization-leakage gates before evaluating out-of-sample stock selection.</li>
+        <li>Compares single-agent picks, neutral self-critique, and adversarial risk deliberation.</li>
+        <li>Models realistic turnover and institutional market impact at $1B to $10B scale.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+### Private repo pulse
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/pulse-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pulse-light.svg" />
+  <img alt="Private repo commit pulse" src="./assets/pulse-light.svg" width="100%" />
+</picture>
+
+<sub>Auto-updated daily via GitHub Actions. Just commit counts from my private repos, no code leaked.</sub>

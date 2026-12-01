@@ -1,41 +1,42 @@
-name: Update README Stats
+name: Update Building Pulse
 
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "0 8 * * *"
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/update_pulse.py"
+      - ".github/workflows/stats.yml"
 
 permissions:
   contents: write
 
 jobs:
-  update-stats:
+  update-pulse:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
-      - name: Generate GitHub Stats Card
-        uses: stats-organization/github-readme-stats-action@v2
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          card: stats
-          path: profile/stats.svg
-          token: ${{ secrets.STATS_TOKEN }}
-          options: username=kanishk307&show_icons=true&include_all_commits=true&number_format=long&theme=radical
+          python-version: "3.11"
 
-      - name: Generate Top Languages Card
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: top-langs
-          path: profile/top-langs.svg
-          token: ${{ secrets.STATS_TOKEN }}
-          options: username=kanishk307&layout=compact&langs_count=8&size_weight=0.5&count_weight=0.5&theme=radical
+      - name: Regenerate Building Pulse SVGs
+        env:
+          PULSE_PAT: ${{ secrets.PULSE_PAT || secrets.STATS_TOKEN }}
+        run: python3 scripts/update_pulse.py --out-dir assets
 
       - name: Commit and push updated SVGs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/stats.svg profile/top-langs.svg
-          git diff --staged --quiet && exit 0
-          git commit -m "Update profile stats and top languages cards"
-          git push
+          git add assets/pulse-dark.svg assets/pulse-light.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh building pulse"
+            git push
+          fi

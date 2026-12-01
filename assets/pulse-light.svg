@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="200" viewBox="0 0 880 200" fill="none">
+  <style>
+    .kicker { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; letter-spacing: 0.08em; fill: #0f766e; }
+    .meta { font: 500 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #6e7781; }
+    .row-title { font: 600 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .badge { font: 600 9.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; letter-spacing: 0.06em; }
+    .metric { font: 600 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #1f2328; }
+    .recency { font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #57606a; }
+  </style>
+
+  <rect x="0.5" y="0.5" width="879" height="199" rx="12" fill="#ffffff" stroke="#d0d7de" />
+  <rect x="1" y="1" width="878" height="40" rx="11" fill="#f6f8fa" />
+  <line x1="1" y1="40" x2="879" y2="40" stroke="#d0d7de" stroke-width="1" />
+
+  <text x="24" y="25" class="kicker">PRIVATE REPO PULSE (LAST 30 DAYS)</text>
+  <text x="852" y="25" text-anchor="end" class="meta">126 total · Dec 01</text>
+
+  <g>
+    
+    <text x="24" y="66" class="row-title">Modello.fyi</text>
+    <rect x="236" y="52" width="84" height="20" rx="5" fill="rgba(15, 118, 110, 0.10)" />
+    <text x="278" y="65.5" text-anchor="middle" class="badge" fill="#0f766e">LIVE</text>
+    <rect x="348" y="58" width="240" height="8" rx="4" fill="#eaeef2" />
+    <rect x="348" y="58" width="240" height="8" rx="4" fill="#0f766e" />
+    <text x="742" y="66" text-anchor="end" class="metric">50 commits</text>
+    <text x="852" y="66" text-anchor="end" class="recency">today</text>
+  </g>
+  <g>
+    <line x1="24" y1="80" x2="856" y2="80" stroke="#d0d7de" stroke-width="1" opacity="0.65" />
+    <text x="24" y="102" class="row-title">MadeByHumans.diy</text>
+    <rect x="236" y="88" width="84" height="20" rx="5" fill="rgba(15, 118, 110, 0.10)" />
+    <text x="278" y="101.5" text-anchor="middle" class="badge" fill="#0f766e">LIVE</text>
+    <rect x="348" y="94" width="240" height="8" rx="4" fill="#eaeef2" />
+    <rect x="348" y="94" width="240" height="8" rx="4" fill="#0f766e" />
+    <text x="742" y="102" text-anchor="end" class="metric">50 commits</text>
+    <text x="852" y="102" text-anchor="end" class="recency">today</text>
+  </g>
+  <g>
+    <line x1="24" y1="116" x2="856" y2="116" stroke="#d0d7de" stroke-width="1" opacity="0.65" />
+    <text x="24" y="138" class="row-title">Food ingredients</text>
+    <rect x="236" y="124" width="84" height="20" rx="5" fill="#eaeef2" />
+    <text x="278" y="137.5" text-anchor="middle" class="badge" fill="#57606a">RESEARCH</text>
+    <rect x="348" y="130" width="240" height="8" rx="4" fill="#eaeef2" />
+    <rect x="348" y="130" width="38" height="8" rx="4" fill="#0369a1" />
+    <text x="742" y="138" text-anchor="end" class="metric">8 commits</text>
+    <text x="852" y="138" text-anchor="end" class="recency">2d ago</text>
+  </g>
+  <g>
+    <line x1="24" y1="152" x2="856" y2="152" stroke="#d0d7de" stroke-width="1" opacity="0.65" />
+    <text x="24" y="174" class="row-title">AI finance</text>
+    <rect x="236" y="160" width="84" height="20" rx="5" fill="#eaeef2" />
+    <text x="278" y="173.5" text-anchor="middle" class="badge" fill="#57606a">RESEARCH</text>
+    <rect x="348" y="166" width="240" height="8" rx="4" fill="#eaeef2" />
+    <rect x="348" y="166" width="86" height="8" rx="4" fill="#0369a1" />
+    <text x="742" y="174" text-anchor="end" class="metric">18 commits</text>
+    <text x="852" y="174" text-anchor="end" class="recency">13d ago</text>
+  </g>
+</svg>

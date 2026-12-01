@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="154" viewBox="0 0 880 154" fill="none">
+  <defs>
+    <pattern id="dotgrid-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#21262d" />
+    </pattern>
+  </defs>
+  <style>
+    .kicker { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; letter-spacing: 0.1em; fill: #2dd4bf; }
+    .name { font: 700 25px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; letter-spacing: -0.02em; }
+    .lead { font: 400 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+    .pill { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #2dd4bf; }
+    .pill-muted { font: 500 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #8b949e; }
+    .pulse-ring {
+      transform-origin: 36px 34px;
+      animation: pulse 2.6s ease-out infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.75; }
+      70% { transform: scale(2.4); opacity: 0; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+  </style>
+
+  <rect x="0.5" y="0.5" width="879" height="153" rx="12" fill="#0d1117" stroke="#30363d" />
+  <rect x="1" y="1" width="878" height="152" rx="11.5" fill="url(#dotgrid-dark)" opacity="0.8" />
+
+  <circle cx="36" cy="34" r="4" fill="#2dd4bf" class="pulse-ring" />
+  <circle cx="36" cy="34" r="4" fill="#2dd4bf" />
+  <text x="50" y="38" class="kicker">HEY, I'M KANISHK</text>
+
+  <text x="32" y="74" class="name">Building Modello, MadeByHumans &amp; independent research.</text>
+  <text x="32" y="99" class="lead">Plain-English AI benchmarks, human-verified publishing, and studies on food labels &amp; AI finance.</text>
+
+  <g transform="translate(32, 114)">
+    <rect x="0" y="0" width="108" height="24" rx="6" fill="rgba(45, 212, 191, 0.14)" stroke="rgba(45, 212, 191, 0.35)" />
+    <text x="54" y="16" text-anchor="middle" class="pill">modello.fyi</text>
+
+    <rect x="118" y="0" width="144" height="24" rx="6" fill="rgba(45, 212, 191, 0.14)" stroke="rgba(45, 212, 191, 0.35)" />
+    <text x="190" y="16" text-anchor="middle" class="pill">madebyhumans.diy</text>
+
+    <rect x="272" y="0" width="108" height="24" rx="6" fill="#161b22" stroke="#30363d" />
+    <text x="326" y="16" text-anchor="middle" class="pill-muted">San Jose, CA</text>
+  </g>
+</svg>
