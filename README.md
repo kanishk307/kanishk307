@@ -70,3 +70,7 @@ A lot of my day-to-day work lives in private repos, so I'm highlighting what I'm
 </picture>
 
 <sub>Auto-updated daily via GitHub Actions. Just commit counts from my private repos, no code leaked.</sub>
+
+<br />
+
+**Say hi:** [LinkedIn](https://www.linkedin.com/in/kanishk-jain) · [kanishkj307@gmail.com](mailto:kanishkj307@gmail.com)
