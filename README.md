@@ -48,7 +48,7 @@
       </ul>
     </td>
     <td width="50%" valign="top">
-      <strong><a href="https://github.com/kanishk307/agentic-trading-research">AI finance &amp; agentic trading</a></strong> &nbsp;<code>public repo</code>
+      <strong>AI finance &amp; agentic trading</strong> &nbsp;<code>private repo</code>
       <p><strong>The question:</strong> Can LLM trading agents actually pick stocks without memorizing past market data, and does a separate risk-officer agent keep them from overtrading?</p>
       <ul>
         <li>Runs memorization-leakage gates before evaluating out-of-sample stock selection.</li>
