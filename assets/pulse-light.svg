@@ -13,7 +13,7 @@
   <line x1="1" y1="40" x2="879" y2="40" stroke="#d0d7de" stroke-width="1" />
 
   <text x="24" y="25" class="kicker">PRIVATE REPO PULSE (LAST 90 DAYS)</text>
-  <text x="852" y="25" text-anchor="end" class="meta">794 total · Dec 07</text>
+  <text x="852" y="25" text-anchor="end" class="meta">794 total · Dec 08</text>
 
   <g>
     
@@ -23,7 +23,7 @@
     <rect x="348" y="58" width="240" height="8" rx="4" fill="#eaeef2" />
     <rect x="348" y="58" width="95" height="8" rx="4" fill="#0f766e" />
     <text x="742" y="66" text-anchor="end" class="metric">199 commits</text>
-    <text x="852" y="66" text-anchor="end" class="recency">today</text>
+    <text x="852" y="66" text-anchor="end" class="recency">yesterday</text>
   </g>
   <g>
     <line x1="24" y1="80" x2="856" y2="80" stroke="#d0d7de" stroke-width="1" opacity="0.65" />
@@ -43,7 +43,7 @@
     <rect x="348" y="130" width="240" height="8" rx="4" fill="#eaeef2" />
     <rect x="348" y="130" width="8" height="8" rx="4" fill="#0369a1" />
     <text x="742" y="138" text-anchor="end" class="metric">9 commits</text>
-    <text x="852" y="138" text-anchor="end" class="recency">4d ago</text>
+    <text x="852" y="138" text-anchor="end" class="recency">5d ago</text>
   </g>
   <g>
     <line x1="24" y1="152" x2="856" y2="152" stroke="#d0d7de" stroke-width="1" opacity="0.65" />
@@ -53,6 +53,6 @@
     <rect x="348" y="166" width="240" height="8" rx="4" fill="#eaeef2" />
     <rect x="348" y="166" width="41" height="8" rx="4" fill="#0369a1" />
     <text x="742" y="174" text-anchor="end" class="metric">86 commits</text>
-    <text x="852" y="174" text-anchor="end" class="recency">10d ago</text>
+    <text x="852" y="174" text-anchor="end" class="recency">11d ago</text>
   </g>
 </svg>
