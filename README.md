@@ -42,34 +42,24 @@ A lot of my day-to-day work lives in private repos, so I'm highlighting what I'm
   <tr>
     <td width="50%" valign="top">
       <strong>Food ingredients &amp; "skimpflation"</strong> &nbsp;<code>private repo</code>
-      <p><strong>The question:</strong> When commodity prices spike (like cocoa or eggs), do packaged food brands quietly swap out ingredients instead of raising shelf prices?</p>
+      <p><strong>The question:</strong> When ingredients like cocoa or eggs get expensive, do food brands quietly swap in cheaper ingredients instead of raising the price?</p>
       <ul>
-        <li>Tracks ingredient-list changes across millions of USDA branded food labels over time.</li>
-        <li>Links label reformulations to commodity price shocks and food CPI/PPI series.</li>
-        <li>Tests how pass-through differs across brand tiers and front-of-pack claims.</li>
+        <li>Tracks ingredient-list changes across millions of USDA grocery food labels over time.</li>
+        <li>Checks whether recipe changes line up with jumps in raw ingredient costs and food prices.</li>
+        <li>Compares how big name brands, store brands, and products with front-of-box claims respond.</li>
       </ul>
     </td>
     <td width="50%" valign="top">
-      <strong>AI finance &amp; agentic trading</strong> &nbsp;<code>private repo</code>
-      <p><strong>The question:</strong> Can LLM trading agents actually pick stocks without memorizing past market data, and does a separate risk-officer agent keep them from overtrading?</p>
+      <strong>AI finance &amp; trading agents</strong> &nbsp;<code>private repo</code>
+      <p><strong>The question:</strong> Can AI pick stocks without relying on memorized market history, and does a second AI acting as a risk checker stop it from trading too much?</p>
       <ul>
-        <li>Runs memorization-leakage gates before evaluating out-of-sample stock selection.</li>
-        <li>Compares single-agent picks, neutral self-critique, and adversarial risk deliberation.</li>
-        <li>Models realistic turnover and institutional market impact at $1B to $10B scale.</li>
+        <li>Checks first that the AI isn't simply remembering past stock prices from its training data.</li>
+        <li>Compares one AI picking alone, an AI checking its own work, and a second AI pushing back on risky picks.</li>
+        <li>Factors in real trading costs and tests whether the results hold up with $1B to $10B portfolios.</li>
       </ul>
     </td>
   </tr>
 </table>
-
-### Private repo pulse
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/pulse-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pulse-light.svg" />
-  <img alt="Private repo commit pulse" src="./assets/pulse-light.svg" width="100%" />
-</picture>
-
-<sub>Auto-updated daily via GitHub Actions. Just commit counts from my private repos, no code leaked.</sub>
 
 <br />
 
