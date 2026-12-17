@@ -14,23 +14,33 @@ A lot of my day-to-day work lives in private repos, so I'm highlighting what I'm
   <tr>
     <td width="50%" valign="top">
       <strong><a href="https://modello.fyi">Modello.fyi</a></strong> &nbsp;<code>live</code> <code>private repo</code>
-      <p>Plain-English AI benchmarks and lab history without the jargon.</p>
+      <p>Compare AI models and explore AI history in plain English, without the jargon.</p>
       <ul>
-        <li><strong>Model comparisons:</strong> Side-by-side capability breakdowns translated into everyday language.</li>
-        <li><strong>Value Map &amp; picker:</strong> Filter models by task, speed, and price to find the right one fast.</li>
-        <li><strong>Modello Chronicles:</strong> Interactive timelines of Google DeepMind, OpenAI, and Anthropic built around primary papers, clips, and milestones.</li>
-        <li><strong>Reference library:</strong> A 250-term plain-English AI glossary and deep-dive articles.</li>
+        <li><strong>Model comparisons:</strong> Side-by-side look at what different AI models are actually good at, explained in everyday words.</li>
+        <li><strong>Value Map &amp; picker:</strong> Filter AI models by what you need, how fast they are, and what they cost.</li>
+        <li><strong>Modello Chronicles:</strong> Interactive timelines of major AI labs like OpenAI, Anthropic, and Google, built from real announcements, clips, and milestones.</li>
+        <li><strong>Reference library:</strong> A plain-English AI glossary and easy-to-read explainer articles.</li>
       </ul>
     </td>
     <td width="50%" valign="top">
       <strong><a href="https://madebyhumans.diy">MadeByHumans.diy</a></strong> &nbsp;<code>live</code> <code>private repo</code>
       <p>A home for writers who want to prove their work is genuinely human-written.</p>
       <ul>
-        <li><strong>Editor &amp; writing timelapse:</strong> Clean writing editor (with zero-signup try mode) and a replayable timelapse showing how a piece was written.</li>
-        <li><strong>Paste caps &amp; citations:</strong> Built-in paste limits keep copy-pasting in check while supporting proper source citations.</li>
-        <li><strong>Writing score &amp; certificates:</strong> Human writing score backed by cryptographic verification and shareable certificates anyone can check.</li>
-        <li><strong>Cross-post &amp; embed badges:</strong> Bring in your external articles, or publish anywhere else with an embeddable verification badge.</li>
-        <li><strong>Author portfolio:</strong> Custom portfolio pages, topic collections, unlisted Pitch Packets for editors, printable press kits, and earned badges.</li>
+        <li><strong>Editor &amp; writing replay:</strong> Clean writing space you can try without signing up, with a replayable timelapse of how a piece was written.</li>
+        <li><strong>Built-in paste limits:</strong> Caps copy-pasting to keep writing authentic while still making it easy to cite sources.</li>
+        <li><strong>Shareable proof:</strong> Gives each piece a human-writing score, a tamper-proof certificate anyone can check, and a badge you can add to your own site.</li>
+        <li><strong>Writer profiles:</strong> Custom portfolio pages, topic collections, private pitch packets for editors, and printable press kits.</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <strong>Veyga</strong> &nbsp;<code>chrome extension</code> <code>private repo</code>
+      <p>A Chrome extension that fills out repetitive online forms and job applications for you in seconds.</p>
+      <ul>
+        <li><strong>Save once, reuse anywhere:</strong> Store your details privately on your own device (or paste in your resume or notes), and Veyga reuses your answers across websites and languages.</li>
+        <li><strong>Clear review before you submit:</strong> Shows what it filled from your saved info, what it suggested, and which questions still need your answer so nothing gets sent by mistake.</li>
+        <li><strong>Built for real-world forms:</strong> Handles tricky multi-step job applications and embedded forms across major hiring sites without breaking when page layouts change.</li>
       </ul>
     </td>
   </tr>
