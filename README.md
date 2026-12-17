@@ -13,16 +13,6 @@ A lot of my day-to-day work lives in private repos, so I'm highlighting what I'm
 <table>
   <tr>
     <td width="50%" valign="top">
-      <strong><a href="https://modello.fyi">Modello.fyi</a></strong> &nbsp;<code>live</code> <code>private repo</code>
-      <p>Compare AI models and explore AI history in plain English, without the jargon.</p>
-      <ul>
-        <li><strong>Hands-free auto-sync &amp; safety brakes:</strong> Pulls live benchmark and pricing data from 5+ sources every 30 minutes, automatically promotes new models as scores publish, archives outdated ones, and uses a built-in circuit breaker to block broken data before it hits the live site.</li>
-        <li><strong>Built to run at $0/month:</strong> Lightweight Cloud Run + Cloud Storage architecture (~45 MB container with a 5-minute RAM cache) engineered to stay inside Google Cloud's Always Free tier.</li>
-        <li><strong>Value Map &amp; Fits My Machine:</strong> Filter models by task, speed, and price, or pick your laptop or GPU to see which open-weight AI models will actually run smoothly on your own hardware.</li>
-        <li><strong>Modello Chronicles &amp; plain-English library:</strong> Interactive timelines across 12 major AI labs (updated live without redeploying), a 370+ term AI glossary, and automated daily explainer articles.</li>
-      </ul>
-    </td>
-    <td width="50%" valign="top">
       <strong><a href="https://madebyhumans.diy">MadeByHumans.diy</a></strong> &nbsp;<code>live</code> <code>private repo</code>
       <p>A home for writers who want to prove their work is genuinely human-written.</p>
       <ul>
@@ -32,12 +22,7 @@ A lot of my day-to-day work lives in private repos, so I'm highlighting what I'm
         <li><strong>Writer studios &amp; editorial curation:</strong> Custom author portfolios, private Submission Desks and writing timelapses for editors, animated typing video exports, and a volume-adaptive ranking system that keeps the front page fresh.</li>
       </ul>
     </td>
-  </tr>
-</table>
-
-<table>
-  <tr>
-    <td valign="top">
+    <td width="50%" valign="top">
       <strong>Veyga</strong> &nbsp;<code>chrome extension</code> <code>private repo</code>
       <p>A Chrome extension that fills out repetitive online forms and job applications for you in seconds.</p>
       <ul>
@@ -45,6 +30,21 @@ A lot of my day-to-day work lives in private repos, so I'm highlighting what I'm
         <li><strong>30-second setup from your favorite AI UI &amp; self-learning vault:</strong> Launch Gemini, ChatGPT, or Claude in 1 click to pull your background into an encrypted on-device vault (or drop in your resume). Every form you submit teaches Veyga your real answers so it gets faster and smarter over time.</li>
         <li><strong>Zero-guessing review HUD:</strong> Color-codes every field (Green for verified matches, Blue for AI drafts you can tweak in 1 click, Amber for missing facts left blank) so it never invents salaries, clearances, or credentials.</li>
         <li><strong>Built for messy real-world forms:</strong> Works across 10 major hiring portals (Workday, Greenhouse, Lever, Ashby, SmartRecruiters, Workable, iCIMS, and more), embedded iframes, and 1-click portal account creation without breaking when page layouts shift.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td valign="top">
+      <strong><a href="https://modello.fyi">Modello.fyi</a></strong> &nbsp;<code>live</code> <code>private repo</code>
+      <p>Compare AI models and explore AI history in plain English, without the jargon.</p>
+      <ul>
+        <li><strong>Hands-free auto-sync &amp; safety brakes:</strong> Pulls live benchmark and pricing data from 5+ sources every 30 minutes, automatically promotes new models as scores publish, archives outdated ones, and uses a built-in circuit breaker to block broken data before it hits the live site.</li>
+        <li><strong>Built to run at $0/month:</strong> Lightweight Cloud Run + Cloud Storage architecture (~45 MB container with a 5-minute RAM cache) engineered to stay inside Google Cloud's Always Free tier.</li>
+        <li><strong>Value Map &amp; Fits My Machine:</strong> Filter models by task, speed, and price, or pick your laptop or GPU to see which open-weight AI models will actually run smoothly on your own hardware.</li>
+        <li><strong>Modello Chronicles &amp; plain-English library:</strong> Interactive timelines across 12 major AI labs (updated live without redeploying), a 370+ term AI glossary, and automated daily explainer articles.</li>
       </ul>
     </td>
   </tr>
