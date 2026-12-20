@@ -1,4 +1,4 @@
-name: Update Building Pulse
+name: Update Project Commit Charts
 
 on:
   schedule:
@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 jobs:
-  update-pulse:
+  update-charts:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -26,17 +26,17 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Regenerate Building Pulse SVGs
+      - name: Regenerate project commit charts
         env:
           PULSE_PAT: ${{ secrets.PULSE_PAT || secrets.STATS_TOKEN }}
         run: python3 scripts/update_pulse.py --out-dir assets
 
-      - name: Commit and push updated SVGs
+      - name: Commit and push updated charts
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/pulse-dark.svg assets/pulse-light.svg
+          git add assets/commits-*.svg
           if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh building pulse"
+            git commit -m "chore: refresh project commit charts"
             git push
           fi

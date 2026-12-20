@@ -1,31 +1,58 @@
 #!/usr/bin/env python3
 """
-Updates assets/pulse-dark.svg and assets/pulse-light.svg from an explicit
-repo allowlist. Only commit counts (30d) and last-active recency are output.
+Generates subtle cumulative commit line-chart SVGs (light + dark) for each
+project card in README.md from an explicit private repo allowlist.
+Only aggregate daily commit counts are used; no code or commit messages leak.
 """
 
 import argparse
 import datetime as dt
 import json
 import os
+import subprocess
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
-ALLOWLIST: List[Dict[str, str]] = [
-    {"repo": "kanishk307/modello", "label": "Modello.fyi", "badge": "LIVE"},
-    {"repo": "kanishk307/madebyhumans", "label": "MadeByHumans.diy", "badge": "LIVE"},
-    {"repo": "kanishk307/food-ingredients-profit-maxing", "label": "Food ingredients", "badge": "RESEARCH"},
-    {"repo": "kanishk307/agentic-trading-research", "label": "AI finance", "badge": "RESEARCH"},
-]
-
-DEMO_FALLBACK = [
-    {"commits_30d": 50, "days_ago": 0},
-    {"commits_30d": 50, "days_ago": 0},
-    {"commits_30d": 8, "days_ago": 2},
-    {"commits_30d": 18, "days_ago": 13},
+ALLOWLIST: List[Dict[str, Any]] = [
+    {
+        "slug": "madebyhumans",
+        "repo": "kanishk307/madebyhumans",
+        "local_dir": "madebyhumans",
+        "width": 380,
+        "kind": "build",
+    },
+    {
+        "slug": "veyga",
+        "repo": "kanishk307/smart-form-filler",
+        "local_dir": "smart-form-filler",
+        "width": 380,
+        "kind": "build",
+    },
+    {
+        "slug": "modello",
+        "repo": "kanishk307/modello",
+        "local_dir": "modello",
+        "width": 780,
+        "kind": "build",
+    },
+    {
+        "slug": "food-ingredients",
+        "repo": "kanishk307/food-ingredients-profit-maxing",
+        "local_dir": "food-ingredients-profit-maxing",
+        "width": 380,
+        "kind": "research",
+    },
+    {
+        "slug": "agentic-trading",
+        "repo": "kanishk307/agentic-trading-research",
+        "local_dir": "agentic-trading-research",
+        "width": 380,
+        "kind": "research",
+    },
 ]
 
 
@@ -36,156 +63,244 @@ def github_get(url: str, token: str) -> Any:
             "Accept": "application/vnd.github+json",
             "Authorization": f"Bearer {token}",
             "X-GitHub-Api-Version": "2022-11-28",
-            "User-Agent": "kanishk307-profile-pulse",
+            "User-Agent": "kanishk307-profile-commits",
         },
     )
-    with urllib.request.urlopen(req, timeout=20) as resp:
+    with urllib.request.urlopen(req, timeout=25) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
 
-def fetch_repo_pulse(repo: str, token: str, now: dt.datetime) -> Optional[Dict[str, Any]]:
-    since = (now - dt.timedelta(days=90)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    commits_90d = 0
-    latest_date: Optional[dt.datetime] = None
-
-    for page in range(1, 6):
-        qs = urllib.parse.urlencode({"since": since, "per_page": 100, "page": page})
+def fetch_commit_counts_github(repo: str, token: str) -> Optional[Dict[str, int]]:
+    """Fetch full commit date history for a repo via GitHub REST API."""
+    counts: Counter[str] = Counter()
+    for page in range(1, 30):
+        qs = urllib.parse.urlencode({"per_page": 100, "page": page})
         try:
             items = github_get(f"https://api.github.com/repos/{repo}/commits?{qs}", token)
         except urllib.error.HTTPError:
             return None
         if not isinstance(items, list) or not items:
             break
-        commits_90d += len(items)
-        if latest_date is None:
-            iso = items[0].get("commit", {}).get("committer", {}).get("date")
-            if iso:
-                latest_date = dt.datetime.fromisoformat(iso.replace("Z", "+00:00"))
+        for item in items:
+            commit_obj = item.get("commit", {})
+            iso = (
+                commit_obj.get("author", {}).get("date")
+                or commit_obj.get("committer", {}).get("date")
+            )
+            if iso and len(iso) >= 10:
+                counts[iso[:10]] += 1
         if len(items) < 100:
             break
-
-    if latest_date is None:
-        try:
-            items = github_get(f"https://api.github.com/repos/{repo}/commits?per_page=1", token)
-            if isinstance(items, list) and items:
-                iso = items[0].get("commit", {}).get("committer", {}).get("date")
-                if iso:
-                    latest_date = dt.datetime.fromisoformat(iso.replace("Z", "+00:00"))
-        except urllib.error.HTTPError:
-            pass
-
-    days_ago = max(0, (now - latest_date).days) if latest_date else None
-    return {"commits_30d": commits_90d, "days_ago": days_ago}
+    return dict(sorted(counts.items())) if counts else None
 
 
-def format_recency(days_ago: Optional[int]) -> str:
-    if days_ago is None:
-        return "active"
-    if days_ago == 0:
-        return "today"
-    if days_ago == 1:
-        return "yesterday"
-    if days_ago < 30:
-        return f"{days_ago}d ago"
-    return f"{max(1, days_ago // 30)}mo ago"
+def fetch_commit_counts_local(repo_path: Path) -> Optional[Dict[str, int]]:
+    """Read full commit date history from a local git clone."""
+    if not (repo_path / ".git").exists():
+        return None
+    res = subprocess.run(
+        ["git", "-C", str(repo_path), "log", "--format=%ad", "--date=short"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    dates = [line.strip() for line in res.stdout.splitlines() if line.strip()]
+    if not dates:
+        return None
+    return dict(sorted(Counter(dates).items()))
 
 
-def esc(text: str) -> str:
-    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+def fmt_date(d: dt.date) -> str:
+    return f"{d.strftime('%b')} {d.day}"
 
 
-def render_pulse_svg(rows: List[Dict[str, Any]], updated_str: str, theme: str) -> str:
+def monotone_cubic_path(pts: List[Tuple[float, float]]) -> str:
+    """Fritsch-Carlson monotone cubic spline SVG path (never overshoots)."""
+    n = len(pts)
+    if n == 0:
+        return ""
+    if n == 1:
+        return f"M {pts[0][0]:.2f} {pts[0][1]:.2f}"
+    if n == 2:
+        return f"M {pts[0][0]:.2f} {pts[0][1]:.2f} L {pts[1][0]:.2f} {pts[1][1]:.2f}"
+
+    xs = [p[0] for p in pts]
+    ys = [p[1] for p in pts]
+    dx = [xs[i + 1] - xs[i] for i in range(n - 1)]
+    dy = [ys[i + 1] - ys[i] for i in range(n - 1)]
+    m = [dy[i] / dx[i] if dx[i] != 0 else 0.0 for i in range(n - 1)]
+
+    t = [0.0] * n
+    t[0] = m[0]
+    t[-1] = m[-1]
+    for i in range(1, n - 1):
+        if m[i - 1] * m[i] <= 0:
+            t[i] = 0.0
+        else:
+            t[i] = (m[i - 1] + m[i]) / 2.0
+
+    for i in range(n - 1):
+        if m[i] == 0:
+            t[i] = 0.0
+            t[i + 1] = 0.0
+        else:
+            a = t[i] / m[i]
+            b = t[i + 1] / m[i]
+            s = a * a + b * b
+            if s > 9.0:
+                tau = 3.0 / (s ** 0.5)
+                t[i] = tau * a * m[i]
+                t[i + 1] = tau * b * m[i]
+
+    cmds = [f"M {xs[0]:.2f} {ys[0]:.2f}"]
+    for i in range(n - 1):
+        h = dx[i]
+        c1x = xs[i] + h / 3.0
+        c1y = ys[i] + t[i] * h / 3.0
+        c2x = xs[i + 1] - h / 3.0
+        c2y = ys[i + 1] - t[i + 1] * h / 3.0
+        cmds.append(
+            f"C {c1x:.2f} {c1y:.2f}, {c2x:.2f} {c2y:.2f}, {xs[i + 1]:.2f} {ys[i + 1]:.2f}"
+        )
+    return " ".join(cmds)
+
+
+def render_cumulative_chart(
+    slug: str,
+    counts: Dict[str, int],
+    width: int,
+    theme: str,
+    kind: str,
+    end_d: dt.date,
+) -> str:
+    height = 84
     if theme == "dark":
-        bg, panel, border = "#0d1117", "#161b22", "#30363d"
-        title, body, muted = "#f0f6fc", "#8b949e", "#6e7681"
-        accent, accent_alt, bar_bg = "#2dd4bf", "#38bdf8", "#21262d"
-        live_bg, live_fg = "rgba(45, 212, 191, 0.14)", "#2dd4bf"
-        res_bg, res_fg = "#1f2937", "#9ca3af"
+        bg = "#10151c"
+        border = "#262c36"
+        title_fg = "#e6edf3"
+        muted_fg = "#8b949e"
+        grid_fg = "#30363d"
+        if kind == "build":
+            accent, fill_col = "#2dd4bf", "#2dd4bf"
+        else:
+            accent, fill_col = "#38bdf8", "#38bdf8"
+        top_op, bot_op = "0.22", "0.01"
+        halo_op = "0.22"
     else:
-        bg, panel, border = "#ffffff", "#f6f8fa", "#d0d7de"
-        title, body, muted = "#1f2328", "#57606a", "#6e7781"
-        accent, accent_alt, bar_bg = "#0f766e", "#0369a1", "#eaeef2"
-        live_bg, live_fg = "rgba(15, 118, 110, 0.10)", "#0f766e"
-        res_bg, res_fg = "#eaeef2", "#57606a"
+        bg = "#fafbfc"
+        border = "#e6edf3"
+        title_fg = "#1f2328"
+        muted_fg = "#656d76"
+        grid_fg = "#d8dee4"
+        if kind == "build":
+            accent, fill_col = "#0f766e", "#14b8a6"
+        else:
+            accent, fill_col = "#0369a1", "#0ea5e9"
+        top_op, bot_op = "0.18", "0.01"
+        halo_op = "0.18"
 
-    max_commits = max([r["commits_30d"] for r in rows] + [1])
-    total_commits = sum(r["commits_30d"] for r in rows)
-    row_h = 36
-    header_h = 44
-    footer_h = 12
-    height = header_h + len(rows) * row_h + footer_h
+    first_d = dt.date.fromisoformat(min(counts.keys()))
+    last_commit_d = dt.date.fromisoformat(max(counts.keys()))
+    if last_commit_d > end_d:
+        end_d = last_commit_d
 
-    row_parts: List[str] = []
-    for idx, r in enumerate(rows):
-        y = header_h + idx * row_h
-        is_live = r["badge"] == "LIVE"
-        b_bg, b_fg = (live_bg, live_fg) if is_live else (res_bg, res_fg)
-        bar_color = accent if is_live else accent_alt
-        bar_w = max(8, int(240 * (r["commits_30d"] / max_commits))) if r["commits_30d"] > 0 else 6
-        divider = (
-            f'<line x1="24" y1="{y}" x2="856" y2="{y}" stroke="{border}" stroke-width="1" opacity="0.65" />'
-            if idx > 0
-            else ""
-        )
-        row_parts.append(
-            f"""  <g>
-    {divider}
-    <text x="24" y="{y + 22}" class="row-title">{esc(r["label"])}</text>
-    <rect x="236" y="{y + 8}" width="84" height="20" rx="5" fill="{b_bg}" />
-    <text x="278" y="{y + 21.5}" text-anchor="middle" class="badge" fill="{b_fg}">{esc(r["badge"])}</text>
-    <rect x="348" y="{y + 14}" width="240" height="8" rx="4" fill="{bar_bg}" />
-    <rect x="348" y="{y + 14}" width="{bar_w}" height="8" rx="4" fill="{bar_color}" />
-    <text x="742" y="{y + 22}" text-anchor="end" class="metric">{r["commits_30d"]} commits</text>
-    <text x="852" y="{y + 22}" text-anchor="end" class="recency">{esc(format_recency(r["days_ago"]))}</text>
-  </g>"""
-        )
+    n_days = (end_d - first_d).days + 1
+    days = [first_d + dt.timedelta(days=i) for i in range(n_days)]
+    running = 0
+    cum_vals: List[int] = []
+    for d in days:
+        running += counts.get(d.isoformat(), 0)
+        cum_vals.append(running)
 
-    rows_svg = "\n".join(row_parts)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="{height}" viewBox="0 0 880 {height}" fill="none">
+    total = max(running, 1)
+    pad_l, pad_r = 14.0, 16.0
+    plot_w = width - pad_l - pad_r
+    top_y = 28.0
+    base_y = 63.5
+    plot_h = base_y - top_y
+
+    pts: List[Tuple[float, float]] = []
+    for i, v in enumerate(cum_vals):
+        x = pad_l + (plot_w * i / max(n_days - 1, 1))
+        y = base_y - (v / total) * plot_h
+        pts.append((x, y))
+
+    line_d = monotone_cubic_path(pts)
+    area_d = f"{line_d} L {pts[-1][0]:.2f} {base_y:.2f} L {pts[0][0]:.2f} {base_y:.2f} Z"
+
+    lx, ly = pts[-1]
+    mid_label = ""
+    if n_days >= 40:
+        mid_d = first_d + dt.timedelta(days=n_days // 2)
+        mid_x = pad_l + plot_w / 2.0
+        mid_label = f'<text x="{mid_x:.1f}" y="77" text-anchor="middle" class="axis">{fmt_date(mid_d)}</text>'
+
+    grad_id = f"cg-{slug}-{theme}"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" fill="none">
+  <defs>
+    <linearGradient id="{grad_id}" x1="0" y1="{top_y}" x2="0" y2="{base_y}" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{fill_col}" stop-opacity="{top_op}" />
+      <stop offset="100%" stop-color="{fill_col}" stop-opacity="{bot_op}" />
+    </linearGradient>
+  </defs>
   <style>
-    .kicker {{ font: 600 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; letter-spacing: 0.08em; fill: {accent}; }}
-    .meta {{ font: 500 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: {muted}; }}
-    .row-title {{ font: 600 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {title}; }}
-    .badge {{ font: 600 9.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; letter-spacing: 0.06em; }}
-    .metric {{ font: 600 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: {title}; }}
-    .recency {{ font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {body}; }}
+    .kicker {{ font: 600 9.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; letter-spacing: 0.06em; fill: {muted_fg}; }}
+    .stat {{ font: 600 10px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: {title_fg}; }}
+    .stat-muted {{ font: 400 10px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: {muted_fg}; }}
+    .axis {{ font: 500 9px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: {muted_fg}; }}
   </style>
-
-  <rect x="0.5" y="0.5" width="879" height="{height - 1}" rx="12" fill="{bg}" stroke="{border}" />
-  <rect x="1" y="1" width="878" height="{header_h - 4}" rx="11" fill="{panel}" />
-  <line x1="1" y1="{header_h - 4}" x2="879" y2="{header_h - 4}" stroke="{border}" stroke-width="1" />
-
-  <text x="24" y="25" class="kicker">PRIVATE REPO PULSE (LAST 90 DAYS)</text>
-  <text x="852" y="25" text-anchor="end" class="meta">{total_commits} total · {esc(updated_str)}</text>
-
-{rows_svg}
+  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="8" fill="{bg}" stroke="{border}" />
+  <circle cx="14" cy="14" r="2.8" fill="{accent}" />
+  <text x="22" y="17.2" class="kicker">COMMITS</text>
+  <text x="{width - 14}" y="17.2" text-anchor="end"><tspan class="stat">{running}</tspan><tspan class="stat-muted"> total · since {fmt_date(first_d)}</tspan></text>
+  <line x1="{pad_l:.0f}" y1="{top_y + plot_h/2:.1f}" x2="{width - pad_r:.0f}" y2="{top_y + plot_h/2:.1f}" stroke="{grid_fg}" stroke-width="0.75" stroke-dasharray="2 3" opacity="0.4" />
+  <path d="{area_d}" fill="url(#{grad_id})" />
+  <path d="{line_d}" stroke="{accent}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <line x1="{pad_l:.0f}" y1="{base_y + 0.5:.1f}" x2="{width - pad_r:.0f}" y2="{base_y + 0.5:.1f}" stroke="{grid_fg}" stroke-width="0.75" opacity="0.75" />
+  <circle cx="{lx:.2f}" cy="{ly:.2f}" r="5.5" fill="{accent}" opacity="{halo_op}" />
+  <circle cx="{lx:.2f}" cy="{ly:.2f}" r="2.6" fill="{accent}" />
+  <text x="{pad_l:.0f}" y="77" class="axis">{fmt_date(first_d)}</text>
+  {mid_label}
+  <text x="{width - pad_r:.0f}" y="77" text-anchor="end" class="axis">{fmt_date(end_d)}</text>
 </svg>
 """
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--demo", action="store_true")
     parser.add_argument("--out-dir", default="assets")
+    parser.add_argument("--local-root", default="", help="Optional local projects directory to read git logs directly")
     args = parser.parse_args()
 
-    now = dt.datetime.now(dt.timezone.utc)
-    updated_str = now.strftime("%b %d")
+    today = dt.datetime.now(dt.timezone.utc).date()
     token = os.environ.get("PULSE_PAT", "").strip()
-
-    rows: List[Dict[str, Any]] = []
-    for idx, entry in enumerate(ALLOWLIST):
-        stats = None
-        if not args.demo and token:
-            stats = fetch_repo_pulse(entry["repo"], token, now)
-        if stats is None:
-            stats = DEMO_FALLBACK[idx] if args.demo else {"commits_30d": 0, "days_ago": None}
-        rows.append({**entry, **stats})
-
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "pulse-dark.svg").write_text(render_pulse_svg(rows, updated_str, "dark"), encoding="utf-8")
-    (out_dir / "pulse-light.svg").write_text(render_pulse_svg(rows, updated_str, "light"), encoding="utf-8")
+    local_root = Path(args.local_root) if args.local_root else None
+
+    for entry in ALLOWLIST:
+        counts: Optional[Dict[str, int]] = None
+        if local_root is not None:
+            counts = fetch_commit_counts_local(local_root / entry["local_dir"])
+        elif token:
+            counts = fetch_commit_counts_github(entry["repo"], token)
+
+        if not counts:
+            print(f"Skipping {entry['slug']}: no commit data retrieved")
+            continue
+
+        for theme in ("light", "dark"):
+            svg = render_cumulative_chart(
+                slug=entry["slug"],
+                counts=counts,
+                width=entry["width"],
+                theme=theme,
+                kind=entry["kind"],
+                end_d=today,
+            )
+            out_file = out_dir / f"commits-{entry['slug']}-{theme}.svg"
+            out_file.write_text(svg, encoding="utf-8")
+        print(f"Updated {entry['slug']}: {sum(counts.values())} commits ({min(counts)} to {today})")
 
 
 if __name__ == "__main__":

@@ -28,17 +28,20 @@
   <circle cx="36" cy="34" r="4" fill="#2dd4bf" />
   <text x="50" y="38" class="kicker">HEY, I'M KANISHK</text>
 
-  <text x="32" y="74" class="name">Building Modello, MadeByHumans &amp; independent research.</text>
-  <text x="32" y="99" class="lead">Plain-English AI benchmarks, human-verified publishing, and studies on food labels &amp; AI finance.</text>
+  <text x="32" y="74" class="name">Building MadeByHumans, Veyga, Modello &amp; research.</text>
+  <text x="32" y="99" class="lead">Human-verified publishing, local-first form autofill, jargon-free AI benchmarks, and data research.</text>
 
   <g transform="translate(32, 114)">
-    <rect x="0" y="0" width="108" height="24" rx="6" fill="rgba(45, 212, 191, 0.14)" stroke="rgba(45, 212, 191, 0.35)" />
-    <text x="54" y="16" text-anchor="middle" class="pill">modello.fyi</text>
+    <rect x="0" y="0" width="144" height="24" rx="6" fill="rgba(45, 212, 191, 0.14)" stroke="rgba(45, 212, 191, 0.35)" />
+    <text x="72" y="16" text-anchor="middle" class="pill">madebyhumans.diy</text>
 
-    <rect x="118" y="0" width="144" height="24" rx="6" fill="rgba(45, 212, 191, 0.14)" stroke="rgba(45, 212, 191, 0.35)" />
-    <text x="190" y="16" text-anchor="middle" class="pill">madebyhumans.diy</text>
+    <rect x="154" y="0" width="68" height="24" rx="6" fill="rgba(45, 212, 191, 0.14)" stroke="rgba(45, 212, 191, 0.35)" />
+    <text x="188" y="16" text-anchor="middle" class="pill">Veyga</text>
 
-    <rect x="272" y="0" width="108" height="24" rx="6" fill="#161b22" stroke="#30363d" />
-    <text x="326" y="16" text-anchor="middle" class="pill-muted">San Jose, CA</text>
+    <rect x="232" y="0" width="108" height="24" rx="6" fill="rgba(45, 212, 191, 0.14)" stroke="rgba(45, 212, 191, 0.35)" />
+    <text x="286" y="16" text-anchor="middle" class="pill">modello.fyi</text>
+
+    <rect x="350" y="0" width="108" height="24" rx="6" fill="#161b22" stroke="#30363d" />
+    <text x="404" y="16" text-anchor="middle" class="pill-muted">San Jose, CA</text>
   </g>
 </svg>

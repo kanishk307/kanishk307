@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="84" viewBox="0 0 380 84" fill="none">
+  <defs>
+    <linearGradient id="cg-veyga-light" x1="0" y1="28.0" x2="0" y2="63.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.01" />
+    </linearGradient>
+  </defs>
+  <style>
+    .kicker { font: 600 9.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; letter-spacing: 0.06em; fill: #656d76; }
+    .stat { font: 600 10px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #1f2328; }
+    .stat-muted { font: 400 10px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #656d76; }
+    .axis { font: 500 9px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #656d76; }
+  </style>
+  <rect x="0.5" y="0.5" width="379" height="83" rx="8" fill="#fafbfc" stroke="#e6edf3" />
+  <circle cx="14" cy="14" r="2.8" fill="#0f766e" />
+  <text x="22" y="17.2" class="kicker">COMMITS</text>
+  <text x="366" y="17.2" text-anchor="end"><tspan class="stat">48</tspan><tspan class="stat-muted"> total · since Dec 13</tspan></text>
+  <line x1="14" y1="45.8" x2="364" y2="45.8" stroke="#d8dee4" stroke-width="0.75" stroke-dasharray="2 3" opacity="0.4" />
+  <path d="M 14.00 57.58 C 30.67 54.87, 47.33 52.41, 64.00 49.45 C 80.67 46.49, 97.33 42.55, 114.00 39.83 C 130.67 37.12, 147.33 33.18, 164.00 33.18 C 180.67 33.18, 197.33 33.18, 214.00 33.18 C 230.67 33.18, 247.33 33.18, 264.00 33.18 C 280.67 33.18, 297.33 29.45, 314.00 28.74 C 330.67 28.03, 347.33 28.20, 364.00 28.00 L 364.00 63.50 L 14.00 63.50 Z" fill="url(#cg-veyga-light)" />
+  <path d="M 14.00 57.58 C 30.67 54.87, 47.33 52.41, 64.00 49.45 C 80.67 46.49, 97.33 42.55, 114.00 39.83 C 130.67 37.12, 147.33 33.18, 164.00 33.18 C 180.67 33.18, 197.33 33.18, 214.00 33.18 C 230.67 33.18, 247.33 33.18, 264.00 33.18 C 280.67 33.18, 297.33 29.45, 314.00 28.74 C 330.67 28.03, 347.33 28.20, 364.00 28.00" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <line x1="14" y1="64.0" x2="364" y2="64.0" stroke="#d8dee4" stroke-width="0.75" opacity="0.75" />
+  <circle cx="364.00" cy="28.00" r="5.5" fill="#0f766e" opacity="0.18" />
+  <circle cx="364.00" cy="28.00" r="2.6" fill="#0f766e" />
+  <text x="14" y="77" class="axis">Dec 13</text>
+  
+  <text x="364" y="77" text-anchor="end" class="axis">Dec 20</text>
+</svg>
